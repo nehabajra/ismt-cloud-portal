@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ISMT College Cloud Portal - demonstration portal for academic services, learning resources and IT support.">
+  <title>Admin Dashboard | ISMT College Cloud Portal</title>
+  <link rel="icon" href="assets/images/logo-placeholder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="admin" data-guard="admin">
+<div class="app-layout">
+  <aside class="app-sidebar" id="sidebar" aria-label="Sidebar"></aside>
+  <div class="app-main">
+    <header class="app-topbar" id="topbar"></header>
+    <main class="app-content" id="content">
+      <div id="page-alert"></div>
+<div class="page-header"><div><h1>Administrator dashboard</h1><p>Portal statistics, support queue and account management.</p></div><div class="d-flex gap-2 flex-wrap"><a href="announcements.html" class="btn btn-outline-primary"><i class="bi bi-megaphone me-1"></i>Manage announcements</a></div></div>
+<div class="row g-3 mb-4">
+<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="stat-label">Student accounts</div><div class="d-flex justify-content-between align-items-center"><div class="stat-value" id="stat-students">–</div><span class="stat-icon"><i class="bi bi-people"></i></span></div></div></div>
+<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="stat-label">Courses</div><div class="d-flex justify-content-between align-items-center"><div class="stat-value" id="stat-courses">–</div><span class="stat-icon"><i class="bi bi-journal-bookmark"></i></span></div></div></div>
+<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="stat-label">Announcements</div><div class="d-flex justify-content-between align-items-center"><div class="stat-value" id="stat-announcements">–</div><span class="stat-icon"><i class="bi bi-megaphone"></i></span></div></div></div>
+<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="stat-label">Support tickets</div><div class="d-flex justify-content-between align-items-center"><div class="stat-value" id="stat-tickets">–</div><span class="stat-icon"><i class="bi bi-ticket-detailed"></i></span></div></div></div>
+<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="stat-label">Open tickets</div><div class="d-flex justify-content-between align-items-center"><div class="stat-value" id="stat-open">–</div><span class="stat-icon"><i class="bi bi-hourglass-split"></i></span></div></div></div>
+<div class="col-6 col-md-4 col-xl-2"><div class="card stat-card h-100"><div class="stat-label">Resolved tickets</div><div class="d-flex justify-content-between align-items-center"><div class="stat-value" id="stat-resolved">–</div><span class="stat-icon"><i class="bi bi-check2-circle"></i></span></div></div></div>
+</div>
+<div class="row g-4 mb-4">
+<div class="col-lg-6"><div class="card h-100"><div class="card-header">Tickets by status</div><div class="card-body" style="height:280px"><canvas id="status-chart" role="img" aria-label="Doughnut chart of tickets by status"></canvas></div></div></div>
+<div class="col-lg-6"><div class="card h-100"><div class="card-header">Tickets by category</div><div class="card-body" style="height:280px"><canvas id="category-chart" role="img" aria-label="Bar chart of tickets by category"></canvas></div></div></div>
+</div>
+<div class="card mb-4"><div class="card-header">Recent support requests</div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Reference</th><th>Subject</th><th>Requester</th><th>Status</th></tr></thead><tbody id="recent-tickets"></tbody></table></div></div>
+<div class="card mb-4"><div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">Support ticket management
+<select id="admin-ticket-status" class="form-select form-select-sm w-auto"><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>Reference</th><th>Subject</th><th>Requester</th><th>Priority</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody id="admin-ticket-body"></tbody></table></div></div>
+<div class="card mb-4"><div class="card-header">User management</div><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Account</th><th>Role</th><th>Number</th><th class="text-end">Access</th></tr></thead><tbody id="user-body"></tbody></table></div>
+<div class="card-body small text-muted border-top">Accounts can be disabled or re-enabled. Administrators cannot disable their own account. Creating new accounts is handled by the college identity process and is not available in this demonstration.</div></div>
+<div class="modal fade" id="admin-ticket-modal" tabindex="-1" aria-labelledby="admin-ticket-title" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5" id="admin-ticket-title">Support request</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+    <form id="admin-ticket-form" novalidate><div class="modal-body"><div id="admin-ticket-detail" class="mb-3"></div><hr><input type="hidden" name="ticket_id"><div class="row"><div class="col-md-6"><div class="mb-3"><label class="form-label fw-semibold">Status</label><select name="status" class="form-select"></select><div class="invalid-feedback"></div></div></div><div class="col-md-6"><div class="mb-3"><label class="form-label fw-semibold">Priority</label><select name="priority" class="form-select"></select><div class="invalid-feedback"></div></div></div></div><div class="mb-3"><label class="form-label fw-semibold">Response to requester (optional)</label><textarea name="response" class="form-control" rows="4" maxlength="2000" placeholder="Visible to the requester on their ticket"></textarea><div class="invalid-feedback"></div></div></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Save update</button></div></form>
+  </div></div>
+</div>
+
+    </main>
+    <footer class="app-footer">ISMT College Cloud Portal · Demonstration environment · Institutional contact details are placeholders · All data is fictional.</footer>
+  </div>
+</div>
+<div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

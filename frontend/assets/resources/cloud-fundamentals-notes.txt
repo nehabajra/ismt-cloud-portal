@@ -1,0 +1,22 @@
+ISMT College - Cloud Computing Fundamentals (CLD501)
+Lecture notes: Introduction to Cloud Service Models
+Sample teaching material - fictional content for portal demonstration.
+
+1. Cloud service models
+   - IaaS (Infrastructure as a Service): you manage operating systems, middleware and applications.
+     Example: virtual machines and virtual networks.
+   - PaaS (Platform as a Service): the provider manages the runtime; you deploy code and data.
+     Example: managed web app hosting and managed databases.
+   - SaaS (Software as a Service): you use a complete application over the internet.
+     Example: hosted email and office productivity suites.
+
+2. Shared responsibility
+   Responsibility for security is split between the provider and the customer. The customer
+   always remains responsible for its data, identities and access configuration.
+
+3. Three-tier architecture
+   - Presentation tier: static web content served by a web server such as Nginx.
+   - Application tier: an API service (for example Flask) running on a private virtual machine.
+   - Data tier: a database that accepts connections only from the application tier.
+
+Activity: Draw the three tiers for a campus portal and mark which tier holds student data.

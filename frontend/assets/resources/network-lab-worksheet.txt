@@ -1,0 +1,15 @@
+ISMT College - Network Lab Worksheet: Subnetting (NET500)
+Sample worksheet - fictional content for portal demonstration.
+
+Exercise 1: Given 10.0.0.0/16, list the number of usable host addresses in:
+  a) 10.0.1.0/24
+  b) 10.0.2.0/24
+  c) 10.0.0.0/24
+
+Exercise 2: A campus requires 60 hosts in a single subnet. Choose the smallest suitable
+prefix length and state the usable host range.
+
+Exercise 3: Explain why the Application subnet should not be reachable directly from the internet,
+and name the device that should sit in front of the web tier.
+
+Submission: upload a short written answer to the Learning Platform before the lab deadline.
